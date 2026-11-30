@@ -10,8 +10,24 @@ class ProgressPage extends StatefulWidget {
 }
 
 class _ProgressPageState extends State<ProgressPage> {
+
   @override
   Widget build(BuildContext context) {
-    return const Scaffold();
+    return const Scaffold(
+       body: const Center(
+        child: Row(
+          children: ListView.builder(
+            itemCount: todoItens.count,
+            itemBuilder: (context, index){
+              return ListTile(
+                leading: 
+                title: Text(todoItens[index]),
+                
+              )
+            }
+          )
+        )
+      )
+    );
   }
 }
