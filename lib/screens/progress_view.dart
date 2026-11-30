@@ -1,3 +1,5 @@
+// You will be able to see your items in a list format, with the progress of each item being tracked. This will be a visual representation of your progress over time.
+
 import 'package:flutter/material.dart';
 
 class ProgressPage extends StatefulWidget {

@@ -1,3 +1,5 @@
+//The user will be able to view their todos in a calendar format 
+
 import 'package:flutter/material.dart';
 
 class CalenderPage extends StatefulWidget {
