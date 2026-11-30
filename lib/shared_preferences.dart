@@ -1,5 +1,45 @@
-// I will be using local storage for now, so that we won't need auth. This will be necessary as well in the end to store some infor offline ina  cache
+import 'dart:convert';
 
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences/shared_preferences.dart' as preferences;
 
-//I will save the list of todo items as a list of strings in shared preferences. Each string will be a JSON representation of a todo item.
+class StoredCredentials {
+  const StoredCredentials({required this.email, required this.password});
+
+  final String email;
+  final String password;
+}
+
+class AuthPreferences {
+  static const _credentialsKey = 'registered_credentials';
+
+  static Future<StoredCredentials?> loadCredentials() async {
+    final prefs = await preferences.SharedPreferences.getInstance();
+    final serializedCredentials = prefs.getString(_credentialsKey);
+    if (serializedCredentials == null) {
+      return null;
+    }
+
+    final decoded = jsonDecode(serializedCredentials);
+    if (decoded is! Map ||
+        decoded['email'] is! String ||
+        decoded['password'] is! String) {
+      throw const FormatException('Stored credentials are invalid.');
+    }
+
+    return StoredCredentials(
+      email: decoded['email'] as String,
+      password: decoded['password'] as String,
+    );
+  }
+
+  static Future<bool> saveCredentials({
+    required String email,
+    required String password,
+  }) async {
+    final prefs = await preferences.SharedPreferences.getInstance();
+    return prefs.setString(
+      _credentialsKey,
+      jsonEncode({'email': email, 'password': password}),
+    );
+  }
+}
