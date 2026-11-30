@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:my_habit_tracker/credential_storage.dart';
 import 'package:my_habit_tracker/screens/register.dart';
 import 'package:my_habit_tracker/screens/today_view.dart';
-import 'package:my_habit_tracker/shared_preferences.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -27,7 +27,7 @@ class _LoginPageState extends State<LoginPage> {
       return;
     }
 
-    final credentials = await AuthPreferences.loadCredentials();
+    final credentials = await credentialStore.loadCredentials();
     if (!mounted) {
       return;
     }

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:my_habit_tracker/shared_preferences.dart';
+import 'package:my_habit_tracker/credential_storage.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -30,18 +30,11 @@ class _RegisterPageState extends State<RegisterPage> {
 
     setState(() => _isSaving = true);
     try {
-      final saved = await AuthPreferences.saveCredentials(
+      await credentialStore.saveCredentials(
         email: _emailController.text.trim().toLowerCase(),
         password: _passwordController.text,
       );
       if (!mounted) {
-        return;
-      }
-
-      if (!saved) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not save your account.')),
-        );
         return;
       }
 
