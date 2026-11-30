@@ -1,33 +1,39 @@
-// You will be able to see your items in a list format, with the progress of each item being tracked. This will be a visual representation of your progress over time.
-
 import 'package:flutter/material.dart';
+import 'package:my_habit_tracker/models/todo.dart';
 
-class ProgressPage extends StatefulWidget {
-  const ProgressPage({super.key});
+class ProgressPage extends StatelessWidget {
+  const ProgressPage({super.key, required this.todos});
 
-  @override
-  State<ProgressPage> createState() => _ProgressPageState();
-}
-
-class _ProgressPageState extends State<ProgressPage> {
+  final List<Todo> todos;
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-       body: const Center(
-        child: Row(
-          children: ListView.builder(
-            itemCount: todoItens.count,
-            itemBuilder: (context, index){
-              return ListTile(
-                leading: 
-                title: Text(todoItens[index]),
-                
-              )
-            }
-          )
-        )
-      )
+    return Scaffold(
+      appBar: AppBar(title: const Text('Progress')),
+      body: todos.isEmpty
+          ? const Center(child: Text('No todo items to show.'))
+          : ListView.separated(
+              itemCount: todos.length,
+              separatorBuilder: (context, index) => const Divider(height: 1),
+              itemBuilder: (context, index) {
+                final todo = todos[index];
+                return ListTile(
+                  leading: Icon(
+                    todo.isDone
+                        ? Icons.check_circle
+                        : Icons.radio_button_unchecked,
+                  ),
+                  title: Text(todo.title),
+                  subtitle: Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: LinearProgressIndicator(
+                      value: todo.progressIndicator(),
+                    ),
+                  ),
+                  trailing: Text('${todo.progressPercent}%'),
+                );
+              },
+            ),
     );
   }
 }

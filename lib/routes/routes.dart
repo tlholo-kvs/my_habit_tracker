@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:my_habit_tracker/models/todo.dart';
 import 'package:my_habit_tracker/screens/calender_view.dart';
 import 'package:my_habit_tracker/screens/login.dart';
 import 'package:my_habit_tracker/screens/progress_view.dart';
@@ -20,7 +21,17 @@ class MyRoutes {
         return MaterialPageRoute(builder: (context) => const CalenderPage());
 
       case progressPage:
-        return MaterialPageRoute(builder: (context) => const ProgressPage());
+        final todos = settings.arguments;
+        if (todos is! List<Todo>) {
+          throw ArgumentError.value(
+            todos,
+            'settings.arguments',
+            'A List<Todo> is required for the progress page.',
+          );
+        }
+        return MaterialPageRoute(
+          builder: (context) => ProgressPage(todos: todos),
+        );
 
       case todayPage:
         return MaterialPageRoute(builder: (context) => const TodayView());
